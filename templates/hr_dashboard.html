@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Dashboard - Resume Analysis System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 25%, #0f1c3a 50%, #3d1f4f 75%, #1a0033 100%);
+            background-size: 400% 400%;
+            min-height: 100vh;
+            padding: 30px 20px;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 40px;
+            margin-bottom: 50px;
+            animation: slideDown 0.8s ease;
+            text-shadow: 0 4px 20px rgba(63, 81, 181, 0.4);
+            font-weight: 700;
+            letterSpacing: 1px;
+        }
+
+        .file-input-wrapper {
+            border: 3px dashed rgba(135, 206, 250, 0.8);
+            padding: 50px;
+            text-align: center;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(63, 81, 181, 0.15) 0%, rgba(106, 27, 154, 0.15) 100%);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: slideUp 0.8s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-input-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(135, 206, 250, 0.2), transparent 70%);
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .file-input-wrapper:hover {
+            border-color: rgba(135, 206, 250, 1);
+            background: linear-gradient(135deg, rgba(63, 81, 181, 0.25) 0%, rgba(106, 27, 154, 0.25) 100%);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(63, 81, 181, 0.3), 0 0 30px rgba(135, 206, 250, 0.2);
+        }
+
+        .file-input-wrapper.dragover {
+            border-color: #87CEFA;
+            background: linear-gradient(135deg, rgba(63, 81, 181, 0.35) 0%, rgba(106, 27, 154, 0.35) 100%);
+            box-shadow: 0 20px 50px rgba(135, 206, 250, 0.4);
+            transform: scale(1.02);
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .file-input-wrapper p {
+            position: relative;
+            z-index: 1;
+        }
+
+        .file-input-wrapper p:first-child {
+            font-size: 24px;
+            margin: 0;
+            color: #87CEFA;
+            font-weight: 600;
+        }
+
+        .file-input-wrapper p:nth-child(2) {
+            font-size: 14px;
+            color: #B0E0E6;
+            margin: 10px 0 5px 0;
+        }
+
+        .file-input-wrapper p:nth-child(3) {
+            font-size: 12px;
+            color: #ADD8E6;
+        }
+
+        .file-list {
+            margin-top: 30px;
+            background: linear-gradient(135deg, rgba(63, 81, 181, 0.1) 0%, rgba(106, 27, 154, 0.1) 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid rgba(135, 206, 250, 0.3);
+            animation: slideUp 0.6s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .file-list h4 {
+            color: #87CEFA;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(63, 81, 181, 0.2) 0%, rgba(106, 27, 154, 0.15) 100%);
+            margin: 8px 0;
+            border-radius: 8px;
+            border-left: 4px solid #3F51B5;
+            animation: slideUp 0.5s ease;
+            transition: all 0.3s ease;
+            color: #E0E6FF;
+        }
+
+        .file-item:hover {
+            border-left-color: #7B1FA2;
+            background: linear-gradient(135deg, rgba(63, 81, 181, 0.3) 0%, rgba(106, 27, 154, 0.25) 100%);
+            transform: translateX(5px);
+        }
+
+        .remove-file {
+            background: linear-gradient(135deg, #FF6B6B 0%, #D63031 100%);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+        }
+
+        .remove-file:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(255, 107, 107, 0.4);
+        }
+
+        .file-count {
+            font-size: 18px;
+            font-weight: bold;
+            color: #87CEFA;
+            margin-top: 15px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        form {
+            background: linear-gradient(135deg, rgba(63, 81, 181, 0.1) 0%, rgba(106, 27, 154, 0.1) 100%);
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(135, 206, 250, 0.2);
+            animation: slideUp 0.8s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(63, 81, 181, 0.15);
+        }
+
+        form h3 {
+            color: #87CEFA;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 20px;
+            font-weight: 600;
+            animation: slideDown 0.6s ease;
+        }
+
+        form h3:first-child {
+            margin-top: 0;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(135, 206, 250, 0.3);
+            border-radius: 10px;
+            background: rgba(15, 28, 58, 0.6);
+            color: #E0E6FF;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        textarea::placeholder {
+            color: rgba(135, 206, 250, 0.5);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #87CEFA;
+            background: rgba(15, 28, 58, 0.8);
+            box-shadow: 0 0 20px rgba(135, 206, 250, 0.3);
+        }
+
+        button[type="submit"] {
+            padding: 14px 35px;
+            font-size: 16px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #3F51B5 0%, #7B1FA2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 6px 25px rgba(63, 81, 181, 0.4);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.8s ease 0.3s both;
+        }
+
+        button[type="submit"]::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(63, 81, 181, 0.5), 0 0 20px rgba(135, 206, 250, 0.3);
+        }
+
+        button[type="submit"]:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(-1px);
+        }
+
+        .results-container {
+            background: linear-gradient(135deg, rgba(63, 81, 181, 0.15) 0%, rgba(106, 27, 154, 0.15) 100%);
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(135, 206, 250, 0.3);
+            animation: slideUp 0.8s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(63, 81, 181, 0.15);
+        }
+
+        .results-container h3 {
+            color: #87CEFA;
+            margin-bottom: 15px;
+            font-size: 22px;
+            animation: slideDown 0.5s ease;
+        }
+
+        .results-container p {
+            color: #B0E0E6;
+            margin: 8px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            animation: slideUp 0.8s ease;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(63, 81, 181, 0.2);
+        }
+
+        table tr:first-child {
+            background: linear-gradient(135deg, #3F51B5 0%, #7B1FA2 100%);
+            color: white;
+            font-weight: 600;
+            animation: slideDown 0.5s ease;
+        }
+
+        table th {
+            padding: 16px;
+            text-align: left;
+            border: 1px solid rgba(135, 206, 250, 0.2);
+        }
+
+        table td {
+            padding: 14px 16px;
+            border: 1px solid rgba(135, 206, 250, 0.15);
+            color: #E0E6FF;
+        }
+
+        table tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(135, 206, 250, 0.15);
+        }
+
+        table tbody tr:hover {
+            background: rgba(63, 81, 181, 0.2) !important;
+            transform: scale(1.01);
+            box-shadow: inset 0 0 15px rgba(135, 206, 250, 0.1);
+        }
+
+        table tr:nth-child(even) {
+            background: rgba(63, 81, 181, 0.08);
+        }
+
+        table tr:nth-child(odd) {
+            background: rgba(106, 27, 154, 0.06);
+        }
+
+        .rank-badge {
+            background: linear-gradient(135deg, #FFB700 0%, #FFA500 100%);
+            color: #1a0033;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            display: inline-block;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .score-badge {
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            display: inline-block;
+            min-width: 70px;
+            text-align: center;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .score-excellent {
+            background: linear-gradient(135deg, #51CF66 0%, #37B24D 100%);
+            color: white;
+        }
+
+        .score-good {
+            background: linear-gradient(135deg, #FFD93D 0%, #FFB700 100%);
+            color: #1a0033;
+        }
+
+        .score-fair {
+            background: linear-gradient(135deg, #FF6B6B 0%, #D63031 100%);
+            color: white;
+        }
+
+        .interpretation {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(63, 81, 181, 0.1);
+            border-left: 4px solid #3F51B5;
+            border-radius: 8px;
+            color: #ADD8E6;
+            font-style: italic;
+            animation: slideUp 0.6s ease;
+        }
+
+        .error {
+            color: #FF6B6B;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #FF6B6B;
+            margin-bottom: 20px;
+            animation: slideDown 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>HR Dashboard - Resume Analysis System (ATS)</h1>
+
+        {% if error %}
+        <div class="error">
+            <p><strong>❌ Error:</strong> {{error}}</p>
+        </div>
+        {% endif %}
+
+        <form action="/hr_analyze" method="post" enctype="multipart/form-data">
+            <h3>📤 Upload Resume Files (Select 100+ files at once!)</h3>
+
+            <div class="file-input-wrapper" id="dropZone" onclick="document.getElementById('fileInput').click();">
+                <p><strong>Click to select files OR Drag & Drop files here</strong></p>
+                <p>Supported formats: PDF, JPG, PNG, DOCX, BMP, GIF, TIFF</p>
+                <p>You can select multiple files at once using Ctrl+Click (Windows) or Cmd+Click (Mac)</p>
+            </div>
+
+            <input type="file" id="fileInput" name="resumes" multiple accept=".pdf,.jpg,.jpeg,.png,.docx,.bmp,.gif,.tiff">
+
+            <div id="fileList" class="file-list" style="display: none;">
+                <h4>📋 Selected Files:</h4>
+                <div id="files"></div>
+                <div class="file-count">Files Selected: <span id="fileCount">0</span></div>
+            </div>
+
+            <h3>📋 OR Enter Resume URLs (one per line)</h3>
+            <textarea name="resume_urls" placeholder="https://linkedin.com/resume1&#10;https://linkedin.com/resume2" style="height: 80px;"></textarea>
+
+            <h3>💼 Job Requirements & Skills</h3>
+            <textarea name="job" placeholder="Enter job title, requirements, and required skills (e.g., Python, Java, SQL, Machine Learning, etc.)" style="height: 120px;" required></textarea>
+
+            <button type="submit">🔍 Analyze Resumes</button>
+
+        </form>
+
+        {% if results %}
+        <div class="results-container">
+            <h3>✅ Analysis Complete - Top 10 Candidates</h3>
+            <p><strong>Total Resumes Processed:</strong> {{total_resumes}}</p>
+            <p><strong>Job Position Requirements:</strong> {{job_desc}}</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Rank</th>
+                <th>Candidate Name</th>
+                <th style="text-align: center;">Match Score (%)</th>
+                <th>Skills Found</th>
+            </tr>
+            {% for r in results %}
+            <tr>
+                <td>
+                    {% if loop.index == 1 %}
+                    <span class="rank-badge">🥇 1st</span>
+                    {% elif loop.index == 2 %}
+                    <span class="rank-badge">🥈 2nd</span>
+                    {% elif loop.index == 3 %}
+                    <span class="rank-badge">🥉 3rd</span>
+                    {% else %}
+                    <span class="rank-badge">#{{loop.index}}</span>
+                    {% endif %}
+                </td>
+                <td>{{r.name}}</td>
+                <td style="text-align: center;">
+                    {% if r.score >= 80 %}
+                    <span class="score-badge score-excellent">{{r.score}}%</span>
+                    {% elif r.score >= 60 %}
+                    <span class="score-badge score-good">{{r.score}}%</span>
+                    {% else %}
+                    <span class="score-badge score-fair">{{r.score}}%</span>
+                    {% endif %}
+                </td>
+                <td>{{r.skills|join(', ')}}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="interpretation">
+            <strong>📊 Interpretation:</strong> 🟢 Green (80%+) = Excellent match | 🟡 Yellow (60-79%) = Good match | 🔴 Red (<60%) = Fair match<br>
+            <strong>Scoring Formula:</strong> 70% Skill Match + 10% TF-IDF + 10% RF + 10% NN | <strong>ML Models:</strong> RF = Random Forest | NN = Neural Network
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const fileList = document.getElementById('fileList');
+        const filesDiv = document.getElementById('files');
+        const fileCount = document.getElementById('fileCount');
+        
+        const dataTransfer = new DataTransfer();
+
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            const newFiles = Array.from(e.dataTransfer.files);
+            addFilesToDataTransfer(newFiles);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const newFiles = Array.from(e.target.files);
+            addFilesToDataTransfer(newFiles);
+        });
+
+        function addFilesToDataTransfer(newFiles) {
+            newFiles.forEach(file => {
+                dataTransfer.items.add(file);
+            });
+            fileInput.files = dataTransfer.files;
+            updateFileList();
+        }
+
+        function updateFileList() {
+            filesDiv.innerHTML = '';
+            const files = Array.from(fileInput.files);
+            
+            if (files.length === 0) {
+                fileList.style.display = 'none';
+                return;
+            }
+            
+            files.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                const sizeMB = (file.size / 1024 / 1024).toFixed(2);
+                fileItem.innerHTML = `
+                    <span>📄 ${file.name} (${sizeMB} MB)</span>
+                    <button type="button" class="remove-file" onclick="removeFile(${index})">Remove</button>
+                `;
+                filesDiv.appendChild(fileItem);
+            });
+            
+            fileCount.textContent = files.length;
+            fileList.style.display = 'block';
+        }
+
+        function removeFile(index) {
+            const currentFiles = Array.from(fileInput.files);
+            const remainingFiles = currentFiles.filter((_, i) => i !== index);
+            
+            dataTransfer.items.clear();
+            remainingFiles.forEach(file => {
+                dataTransfer.items.add(file);
+            });
+            
+            fileInput.files = dataTransfer.files;
+            updateFileList();
+        }
+    </script>
+</body>
+</html>

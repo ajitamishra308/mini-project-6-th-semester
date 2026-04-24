@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Resume Analyzer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #0f1c3a, #3d1f4f, #1a0033);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease;
+        }
+        
+        .header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 0 4px 20px rgba(63, 81, 181, 0.4);
+            color: #E3F2FD;
+            letter-spacing: 1px;
+        }
+        
+        .header p {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 5px;
+            color: #ADD8E6;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+        
+        @keyframes cloudFloat {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(30px); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        
+        .form-card {
+            background: linear-gradient(135deg, rgba(63, 81, 181, 0.1) 0%, rgba(106, 27, 154, 0.1) 100%);
+            border-radius: 16px;
+            padding: 0;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 50px rgba(63, 81, 181, 0.2), 0 5px 15px rgba(106, 27, 154, 0.1);
+            animation: slideUp 0.6s ease;
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+            border: 2px solid rgba(135, 206, 250, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(135, 206, 250, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .form-container {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(180deg, rgba(15, 28, 58, 0.5) 0%, rgba(45, 27, 95, 0.4) 100%);
+        }
+        
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            width: 80px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            box-shadow: -20px 10px 0 -5px rgba(255, 255, 255, 0.5), 30px 10px 0 -5px rgba(255, 255, 255, 0.4);
+            animation: cloudFloat 4s ease-in-out infinite;
+            filter: blur(1px);
+        }
+        
+        .form-container::after {
+            content: '';
+            position: absolute;
+            bottom: 80px;
+            right: 40px;
+            width: 120px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            box-shadow: -30px 15px 0 -10px rgba(255, 255, 255, 0.4), 40px 12px 0 -8px rgba(255, 255, 255, 0.3);
+            animation: cloudFloat 5s ease-in-out infinite;
+            animation-delay: 0.5s;
+            filter: blur(1px);
+        }
+        
+        .image-container {
+            background: linear-gradient(135deg, #3F51B5 0%, #7B1FA2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .image-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .image-container svg {
+            max-width: 100%;
+            max-height: 100%;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .form-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .form-title {
+            font-size: 28px;
+            color: #E0E6FF;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+        
+        .form-title::before {
+            content: '';
+            width: 5px;
+            height: 30px;
+            background: linear-gradient(135deg, #3F51B5 0%, #7B1FA2 100%);
+            border-radius: 3px;
+        }
+        
+        .step-label {
+            display: inline-block;
+            background: linear-gradient(135deg, #3F51B5 0%, #7B1FA2 100%);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .form-section h3 {
+            font-size: 22px;
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+            letter-spacing: 0.5px;
+        }
+        
+        textarea, input[type="text"], input[type="file"] {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        textarea:focus, input[type="text"]:focus, input[type="file"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        textarea::placeholder {
+            color: #aaa;
+        }
+        
+        .option-box {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, rgba(230, 240, 255, 0.8) 0%, rgba(240, 225, 255, 0.7) 50%, rgba(225, 245, 240, 0.8) 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+            z-index: 1;
+        }
+        
+        .option-box:hover {
+            border-color: #667eea;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, rgba(220, 235, 255, 0.9) 0%, rgba(235, 215, 255, 0.8) 50%, rgba(215, 240, 235, 0.9) 100%);
+        }
+        
+        .option-box:hover::before {
+            left: 100%;
+        }
+        
+        .option-box.file-option {
+            border-color: #2196F3;
+        }
+        
+        .option-box.file-option:hover {
+            background: linear-gradient(135deg, rgba(200, 230, 255, 0.9) 0%, rgba(240, 220, 255, 0.8) 50%, rgba(225, 245, 240, 0.9) 100%);
+        }
+        
+        .option-box.url-option {
+            border-color: #4CAF50;
+        }
+        
+        .option-box.url-option:hover {
+            background: linear-gradient(135deg, rgba(230, 245, 230, 0.9) 0%, rgba(240, 220, 255, 0.8) 50%, rgba(220, 240, 235, 0.9) 100%);
+        }
+        
+        .option-box h4 {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .option-box input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-top: 8px;
+            background: rgba(255, 255, 255, 0.7);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .option-box small {
+            display: block;
+            margin-top: 8px;
+            color: #666;
+            font-size: 12px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .note-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.12) 0%, rgba(76, 175, 80, 0.08) 100%);
+            border-left: 4px solid #667eea;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #555;
+            font-size: 13px;
+            border-right: 1px solid rgba(76, 175, 80, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .note-box:hover {
+            box-shadow: 0 3px 12px rgba(102, 126, 234, 0.1);
+            transform: translateX(2px);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 0.6s;
+        }
+        
+        .submit-btn:hover::before {
+            animation: shimmer 0.6s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(102, 126, 234, 0.5);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .error-message {
+            background: linear-gradient(135deg, rgba(244, 67, 54, 0.1) 0%, rgba(244, 67, 54, 0.05) 100%);
+            color: #c62828;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #f44336;
+            animation: slideDown 0.4s ease;
+        }
+        
+        .results-card {
+            background: linear-gradient(135deg, #2c3e7f 0%, #3d2f6b 50%, #2a1f5c 100%);
+            border-radius: 16px;
+            padding: 40px;
+            margin-top: 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.7s ease;
+            color: white;
+        }
+        
+        .results-card h3 {
+            color: white;
+        }
+        
+        .results-card h4 {
+            color: #e0e0ff;
+        }
+        
+        .results-card p {
+            color: #d0d0e0;
+        }
+        
+        .results-card ul li {
+            color: #d0d0e0;
+        }
+        
+        .results-card ol li {
+            color: #d0d0e0;
+        }
+        
+        .score-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.8s ease;
+        }
+        
+        .score-display::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 100% 0%, rgba(255,255,255,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .score-display > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .score-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+        
+        .score-number {
+            font-size: 72px;
+            font-weight: 700;
+            margin: 15px 0;
+            animation: pulse 2s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .score-emoji {
+            font-size: 80px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .score-message {
+            font-size: 16px;
+            opacity: 0.95;
+            margin-top: 10px;
+        }
+        
+        .skills-section {
+            margin-bottom: 30px;
+        }
+        
+        .skills-title {
+            font-size: 22px;
+            color: #e0e0ff;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            min-height: 60px;
+            align-content: flex-start;
+        }
+        
+        .skill-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            animation: slideUp 0.5s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skill-have {
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+            color: #ffffff;
+            font-weight: 700;
+            border: 1px solid #11853b;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+        }
+        
+        .skill-missing {
+            background: linear-gradient(135deg, #f44336 0%, #e53935 100%);
+            color: white;
+            font-weight: 700;
+            border: 1px solid #b71c1c;
+        }
+        
+        .suggestion-box {
+            background: rgba(255, 193, 7, 0.15);
+            border-left: 4px solid #ffd700;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .suggestion-box h4 {
+            color: #ffd700;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        
+        .suggestion-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .suggestion-box li {
+            padding: 8px 0;
+            color: #e0e0ff;
+            padding-left: 25px;
+            position: relative;
+            font-size: 14px;
+        }
+        
+        .suggestion-box li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ff9800;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .job-description {
+            background: rgba(255, 255, 255, 0.08);
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            font-size: 13px;
+            color: #d0d0e0;
+        }
+        
+        .action-plan {
+            background: rgba(76, 175, 80, 0.15);
+            border-left: 4px solid #4CAF50;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .action-plan h4 {
+            color: #4CAF50;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .action-plan ol {
+            margin-left: 20px;
+        }
+        
+        .action-plan li {
+            margin-bottom: 10px;
+            color: #e0e0ff;
+            font-size: 14px;
+        }
+        
+        .job-recommendations {
+            background: rgba(76, 175, 80, 0.12);
+            border-left: 4px solid #4CAF50;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+        
+        .job-recommendations h4 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .job-recommendations p {
+            color: #d0d0e0;
+        }
+        
+        .job-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(76, 175, 80, 0.3);
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .job-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(76, 175, 80, 0.15), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .job-card:hover {
+            border-color: #4CAF50;
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .job-card:hover::before {
+            left: 100%;
+        }
+        
+        .job-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .job-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+        
+        .job-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #e0e0ff;
+            margin: 0;
+        }
+        
+        .job-match-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+        }
+        
+        .job-company {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .job-description-short {
+            color: #d0d0e0;
+            font-size: 13px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        
+        .job-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .job-link-btn {
+            display: inline-block;
+            padding: 8px 14px;
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(76, 175, 80, 0.4);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(76, 175, 80, 0.1);
+        }
+        
+        .job-link-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+            background: rgba(76, 175, 80, 0.3);
+            border-color: rgba(76, 175, 80, 0.6);
+            color: #66BB6A;
+        }
+        
+        .internship-recommendations {
+            background: rgba(33, 150, 243, 0.12);
+            border-left: 4px solid #2196F3;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+        
+        .internship-recommendations h4 {
+            color: #2196F3;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .internship-recommendations p {
+            color: #d0d0e0;
+        }
+        
+        .internship-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(33, 150, 243, 0.3);
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .internship-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(33, 150, 243, 0.15), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .internship-card:hover {
+            border-color: #2196F3;
+            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .internship-card:hover::before {
+            left: 100%;
+        }
+        
+        .internship-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .internship-type {
+            display: inline-block;
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+        }
+        
+        .internship-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #e0e0ff;
+            margin: 10px 0;
+        }
+        
+        .internship-details {
+            color: #d0d0e0;
+            font-size: 13px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        
+        .internship-benefits {
+            background: rgba(33, 150, 243, 0.15);
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            color: #64B5F6;
+            font-weight: 500;
+        }
+        
+        .internship-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .internship-link-btn {
+            display: inline-block;
+            padding: 8px 14px;
+            background: rgba(33, 150, 243, 0.2);
+            color: #2196F3;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(33, 150, 243, 0.4);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(33, 150, 243, 0.1);
+        }
+        
+        .internship-link-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+            background: rgba(33, 150, 243, 0.3);
+            border-color: rgba(33, 150, 243, 0.6);
+            color: #64B5F6;
+        }
+        
+        .testimonial-section {
+            background: linear-gradient(135deg, rgba(230, 245, 255, 0.95) 0%, rgba(240, 235, 255, 0.95) 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            animation: slideUp 0.6s ease;
+        }
+        
+        .testimonial-image {
+            flex-shrink: 0;
+            width: 140px;
+            height: 140px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .testimonial-image svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .testimonial-content {
+            flex: 1;
+        }
+        
+        .testimonial-text {
+            font-size: 15px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-style: italic;
+            font-weight: 500;
+        }
+        
+        .testimonial-author {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .testimonial-role {
+            color: #999;
+            font-size: 12px;
+        }
+        
+        @media (max-width: 1024px) {
+            .form-card {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+            
+            .image-container {
+                min-height: 400px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-card, .results-card {
+                padding: 25px;
+            }
+            
+            .form-container {
+                padding: 25px;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .score-number {
+                font-size: 48px;
+            }
+            
+            .image-container {
+                min-height: 300px;
+            }
+        }
+
+        /* ML PREDICTIONS STYLES */
+        .ml-predictions-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(156, 39, 176, 0.1) 0%, rgba(103, 58, 183, 0.08) 100%);
+            border-radius: 15px;
+            border: 1px solid rgba(156, 39, 176, 0.2);
+        }
+
+        .ml-predictions-section h4 {
+            color: #7B1FA2;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .ml-predictions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .ml-prediction-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(156, 39, 176, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .ml-prediction-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .ml-model-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .ml-prediction-score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #7B1FA2;
+            margin: 10px 0;
+            text-shadow: 0 2px 4px rgba(123, 31, 162, 0.3);
+        }
+
+        .ml-prediction-label {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 10px 0;
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .ml-description {
+            font-size: 14px;
+            color: #666;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .ml-note {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(255, 193, 7, 0.05) 100%);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .ml-note p {
+            color: #F57C00;
+            font-size: 14px;
+            margin: 0;
+            text-align: center;
+        }
+
+        /* ATS FRIENDLINESS STYLES */
+        .ats-friendliness-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(76, 175, 80, 0.08) 100%);
+            border-radius: 15px;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        .ats-friendliness-section h4 {
+            color: #388E3C;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .ats-result {
+            text-align: center;
+        }
+
+        .ats-friendly {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(76, 175, 80, 0.05) 100%);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 10px 0;
+        }
+
+        .ats-friendly strong {
+            color: #2E7D32;
+            font-size: 18px;
+        }
+
+        .ats-friendly p {
+            color: #388E3C;
+            margin: 10px 0 0 0;
+            font-size: 16px;
+        }
+
+        .ats-not-friendly {
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.1) 0%, rgba(255, 152, 0, 0.05) 100%);
+            border: 1px solid rgba(255, 152, 0, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 10px 0;
+        }
+
+        .ats-not-friendly strong {
+            color: #E65100;
+            font-size: 18px;
+        }
+
+        .ats-not-friendly p {
+            color: #F57C00;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        .ats-not-friendly ul {
+            text-align: left;
+            margin: 15px 0 0 0;
+            padding-left: 20px;
+        }
+
+        .ats-not-friendly li {
+            color: #E65100;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>📊 Student Resume Analyzer</h1>
+            <p>Smart Resume Analysis & Job Matching Platform</p>
+        </div>
+        
+        <!-- ERROR MESSAGE -->
+        {% if error %}
+        <div class="error-message">
+            <strong>⚠️ Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+        
+        <!-- ANALYSIS FORM -->
+        <div class="form-card">
+            <!-- LEFT SIDE - FORM -->
+            <div class="form-container">
+                <!-- Floating decoration elements -->
+                <div style="position: absolute; top: 60px; right: 40px; width: 60px; height: 60px; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(76, 175, 80, 0.1) 100%); border-radius: 50%; animation: float 3s ease-in-out infinite; z-index: 0;"></div>
+                <div style="position: absolute; bottom: 100px; left: 20px; width: 45px; height: 45px; background: linear-gradient(135deg, rgba(118, 75, 162, 0.1) 0%, rgba(76, 175, 80, 0.08) 100%); border-radius: 50%; animation: float 4s ease-in-out infinite; animation-delay: 0.5s; z-index: 0;"></div>
+                
+                <div class="form-title">Analyze Your Resume</div>
+                
+                <form action="/student_analyze" method="post" enctype="multipart/form-data" style="position: relative; z-index: 2;">
+                    <!-- STEP 1 -->
+                    <div class="form-section">
+                        <span class="step-label">STEP 1</span>
+                        <h3>Enter the Job You Want to Apply For</h3>
+                        <textarea name="job_requirement" placeholder="Example: Python Developer&#10;Required: 3+ years Python, Django, SQL, REST API, AWS" required></textarea>
+                        <small style="color: #666; margin-top: 8px; display: block;">📋 Copy the job title and requirements from the job posting</small>
+                    </div>
+                    
+                    <!-- STEP 2 -->
+                    <div class="form-section">
+                        <span class="step-label">STEP 2</span>
+                        <h3>Upload Your Resume</h3>
+                        <p style="color: #555; margin-bottom: 15px;"><strong>Choose One Option:</strong></p>
+                        
+                        <!-- OPTION A -->
+                        <div class="option-box file-option">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 32px; animation: bounce 2s ease-in-out infinite;">📁</span>
+                                <h4 style="margin: 0;">Option A: Upload Resume File</h4>
+                            </div>
+                            <input type="file" name="resume" accept=".pdf,.jpg,.jpeg,.png,.docx,.bmp,.gif,.tiff">
+                            <small style="color: #666;">✓ Supported: PDF, Images, Word Documents</small>
+                            <small style="color: #f44336;">*Leave empty if using URL instead*</small>
+                        </div>
+                        
+                        <!-- OPTION B -->
+                        <div class="option-box url-option">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 32px; animation: float 2.5s ease-in-out infinite;">🔗</span>
+                                <h4 style="margin: 0;">Option B: Paste Resume URL/Link</h4>
+                            </div>
+                            <input type="text" name="resume_url" placeholder="https://linkedin.com/in/yourprofile OR https://yoursite.com/resume">
+                            <small style="color: #666;">✓ Paste link to your online resume</small>
+                            <small style="color: #f44336;">*Leave empty if uploading file instead*</small>
+                        </div>
+                        
+                        <div class="note-box">
+                            <strong>💡 Note:</strong> Choose EITHER upload OR URL, not both. System will use whichever is provided.
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <span style="display: inline-flex; align-items: center; gap: 8px;">
+                            <span style="animation: float 1.5s ease-in-out infinite;">🚀</span>
+                            <span>Start Analyzing Resume</span>
+                        </span>
+                    </button>
+                </form>
+            </div>
+            
+            <!-- RIGHT SIDE - IMAGE -->
+            <div class="image-container">
+                <svg viewBox="0 0 500 700" width="320" height="480" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="jobGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:rgba(255,255,255,0.3);stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:rgba(255,255,255,0.05);stop-opacity:1" />
+                        </linearGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                        <style>
+                            .float-up { animation: float 3.5s ease-in-out infinite; }
+                            .float-delay { animation: float 3.5s ease-in-out infinite; animation-delay: 0.3s; }
+                            .float-delay2 { animation: float 3.5s ease-in-out infinite; animation-delay: 0.6s; }
+                            .pulse-glow { animation: pulse 2s ease-in-out infinite; }
+                        </style>
+                    </defs>
+                    
+                    <!-- Background circles -->
+                    <circle cx="250" cy="350" r="200" fill="url(#jobGrad)" opacity="0.5"/>
+                    <circle cx="100" cy="550" r="120" fill="rgba(255,255,255,0.08)"/>
+                    
+                    <!-- DESK -->
+                    <rect x="80" y="380" width="340" height="15" rx="3" fill="#8b6f47" opacity="0.85" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                    <!-- Desk legs -->
+                    <line x1="110" y1="395" x2="105" y2="450" stroke="#8b6f47" stroke-width="6" opacity="0.8" stroke-linecap="round"/>
+                    <line x1="390" y1="395" x2="395" y2="450" stroke="#8b6f47" stroke-width="6" opacity="0.8" stroke-linecap="round"/>
+                    
+                    <!-- LEFT SIDE: BOY SITTING AT DESK -->
+                    <g class="float-delay">
+                        <!-- Head -->
+                        <circle cx="140" cy="180" r="28" fill="#d4a574" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                        <!-- Hair (dark brown) -->
+                        <path d="M 112 165 Q 112 145 140 145 Q 168 145 168 165" fill="#3d2817" opacity="0.95"/>
+                        <!-- Hair shine -->
+                        <ellipse cx="140" cy="155" rx="15" ry="8" fill="rgba(255,255,255,0.1)"/>
+                        
+                        <!-- Face details -->
+                        <circle cx="130" cy="180" r="3" fill="#333"/>
+                        <circle cx="150" cy="180" r="3" fill="#333"/>
+                        <path d="M 138 195 Q 140 199 142 195" stroke="rgba(0,0,0,0.4)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        
+                        <!-- Body (blue shirt) -->
+                        <ellipse cx="140" cy="240" rx="24" ry="32" fill="#667eea" opacity="0.85" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                        
+                        <!-- Left arm -->
+                        <line x1="116" y1="225" x2="85" y2="280" stroke="#d4a574" stroke-width="7" stroke-linecap="round"/>
+                        <!-- Right arm (pointing at screen) -->
+                        <line x1="164" y1="225" x2="220" y2="200" stroke="#d4a574" stroke-width="7" stroke-linecap="round"/>
+                        
+                        <!-- Legs -->
+                        <line x1="128" y1="272" x2="123" y2="380" stroke="#333" stroke-width="7" stroke-linecap="round"/>
+                        <line x1="152" y1="272" x2="157" y2="380" stroke="#333" stroke-width="7" stroke-linecap="round"/>
+                    </g>
+                    
+                    <!-- CENTER: MONITOR ON DESK SHOWING RESUME -->
+                    <g class="float-up">
+                        <!-- Monitor base/stand -->
+                        <rect x="200" y="340" width="100" height="8" rx="2" fill="#666" opacity="0.8"/>
+                        <polygon points="220,348 280,348 275,365 225,365" fill="#666" opacity="0.7"/>
+                        
+                        <!-- Monitor screen -->
+                        <rect x="190" y="150" width="120" height="195" rx="8" fill="white" stroke="rgba(255,255,255,0.6)" stroke-width="2" filter="url(#glow)"/>
+                        <rect x="195" y="155" width="110" height="185" rx="6" fill="#f5f5f5" opacity="0.95"/>
+                        
+                        <!-- Resume header on monitor -->
+                        <rect x="200" y="165" width="100" height="25" fill="#667eea" opacity="0.85" rx="3"/>
+                        <text x="250" y="184" font-family="Arial" font-size="11" font-weight="bold" fill="white" text-anchor="middle">RESUME</text>
+                        
+                        <!-- Resume content lines -->
+                        <line x1="205" y1="205" x2="295" y2="205" stroke="#667eea" stroke-width="2" opacity="0.7"/>
+                        <line x1="205" y1="225" x2="290" y2="225" stroke="#999" stroke-width="1.5" opacity="0.5"/>
+                        <line x1="205" y1="240" x2="280" y2="240" stroke="#999" stroke-width="1.5" opacity="0.5"/>
+                        <line x1="205" y1="255" x2="285" y2="255" stroke="#999" stroke-width="1.5" opacity="0.5"/>
+                        
+                        <!-- Skills badge on monitor -->
+                        <rect x="210" y="270" width="80" height="20" rx="4" fill="#764ba2" opacity="0.8"/>
+                        <text x="250" y="283" font-family="Arial" font-size="9" fill="white" text-anchor="middle" font-weight="bold">✓ Skills Match</text>
+                        
+                        <!-- Checkmark indicator -->
+                        <circle cx="255" cy="310" r="15" fill="#4CAF50" opacity="0.8"/>
+                        <text x="255" y="318" font-family="Arial" font-size="20" fill="white" text-anchor="middle" font-weight="bold">✓</text>
+                    </g>
+                    
+                    <!-- RIGHT SIDE: GIRL SITTING AT DESK -->
+                    <g class="float-delay2">
+                        <!-- Head -->
+                        <circle cx="360" cy="180" r="28" fill="#e8b4a8" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                        <!-- Hair (long, wavy - purple tone) -->
+                        <path d="M 332 165 Q 328 140 360 140 Q 392 140 388 165" fill="#5d3e6f" opacity="0.9"/>
+                        <!-- Hair side waves -->
+                        <path d="M 330 170 Q 325 185 330 195" fill="#5d3e6f" opacity="0.85" stroke="#5d3e6f" stroke-width="2" fill="none"/>
+                        <path d="M 390 170 Q 395 185 390 195" fill="#5d3e6f" opacity="0.85" stroke="#5d3e6f" stroke-width="2" fill="none"/>
+                        <!-- Hair shine -->
+                        <ellipse cx="360" cy="155" rx="12" ry="7" fill="rgba(255,255,255,0.15)"/>
+                        
+                        <!-- Face details -->
+                        <circle cx="350" cy="180" r="3" fill="#333"/>
+                        <circle cx="370" cy="180" r="3" fill="#333"/>
+                        <path d="M 358 195 Q 360 199 362 195" stroke="rgba(0,0,0,0.4)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        
+                        <!-- Body (green shirt) -->
+                        <ellipse cx="360" cy="240" rx="24" ry="32" fill="#4CAF50" opacity="0.8" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                        
+                        <!-- Left arm (pointing at screen) -->
+                        <line x1="336" y1="225" x2="280" y2="200" stroke="#e8b4a8" stroke-width="7" stroke-linecap="round"/>
+                        <!-- Right arm -->
+                        <line x1="384" y1="225" x2="415" y2="280" stroke="#e8b4a8" stroke-width="7" stroke-linecap="round"/>
+                        
+                        <!-- Legs -->
+                        <line x1="348" y1="272" x2="343" y2="380" stroke="#333" stroke-width="7" stroke-linecap="round"/>
+                        <line x1="372" y1="272" x2="377" y2="380" stroke="#333" stroke-width="7" stroke-linecap="round"/>
+                    </g>
+                    
+                    <!-- POINTING ARROWS FROM BOTH CHARACTERS TO MONITOR -->
+                    <g class="float-delay" opacity="0.6">
+                        <!-- Left arrow -->
+                        <path d="M 160 240 L 195 220" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <!-- Right arrow -->
+                        <path d="M 340 240 L 305 220" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    </g>
+                    
+                    <!-- FLOATING SPARKLES -->
+                    <circle cx="350" cy="80" r="3" fill="#FFD700" opacity="0.9" class="float-delay"/>
+                    <circle cx="120" cy="100" r="2.5" fill="#FFD700" opacity="0.8" class="float-delay2"/>
+                    <circle cx="420" cy="140" r="2" fill="#FFD700" opacity="0.7" class="float-up"/>
+                    <circle cx="200" cy="500" r="2.5" fill="#FFD700" opacity="0.7" class="float-delay"/>
+                    <circle cx="380" cy="520" r="2" fill="#FFD700" opacity="0.6" class="float-delay2"/>
+                    
+                    <!-- ROBOT WITH LAPTOP (BELOW) -->
+                    <g class="float-up">
+                        <!-- Robot Head (below center) -->
+                        <rect x="210" y="440" width="50" height="55" rx="6" fill="#c0c0c0" stroke="#999" stroke-width="2" opacity="0.9"/>
+                        
+                        <!-- Head shine -->
+                        <rect x="215" y="445" width="40" height="12" rx="2" fill="rgba(255,255,255,0.3)"/>
+                        
+                        <!-- Robot Antenna -->
+                        <line x1="235" y1="440" x2="235" y2="420" stroke="#667eea" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="235" cy="416" r="4" fill="#667eea" filter="url(#glow)"/>
+                        
+                        <!-- Left Eye (blue light) -->
+                        <rect x="220" y="460" width="10" height="10" rx="2" fill="#2196F3" filter="url(#glow)"/>
+                        <rect x="222" y="462" width="6" height="6" rx="1" fill="#64B5F6" opacity="0.8"/>
+                        
+                        <!-- Right Eye (blue light) -->
+                        <rect x="245" y="460" width="10" height="10" rx="2" fill="#2196F3" filter="url(#glow)"/>
+                        <rect x="247" y="462" width="6" height="6" rx="1" fill="#64B5F6" opacity="0.8"/>
+                        
+                        <!-- Mouth (digital smile) -->
+                        <line x1="220" y1="478" x2="250" y2="478" stroke="#667eea" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+                        
+                        <!-- Robot Body (torso) -->
+                        <rect x="215" y="500" width="40" height="40" rx="4" fill="#a9a9a9" stroke="#999" stroke-width="2" opacity="0.85"/>
+                        
+                        <!-- Chest panel -->
+                        <rect x="220" y="505" width="30" height="30" rx="3" fill="rgba(102, 126, 234, 0.3)" stroke="#667eea" stroke-width="1.5" opacity="0.8"/>
+                        
+                        <!-- Left arm holding laptop -->
+                        <line x1="215" y1="510" x2="160" y2="490" stroke="#8b8b8b" stroke-width="6" stroke-linecap="round"/>
+                        
+                        <!-- Right arm -->
+                        <line x1="255" y1="510" x2="310" y2="490" stroke="#8b8b8b" stroke-width="6" stroke-linecap="round"/>
+                        
+                        <!-- Laptop (on left arm/hand) -->
+                        <g transform="translate(150, 480) rotate(-25)">
+                            <!-- Laptop base -->
+                            <rect x="0" y="0" width="50" height="8" rx="2" fill="#333" opacity="0.8"/>
+                            <!-- Laptop screen -->
+                            <rect x="2" y="-35" width="46" height="38" rx="3" fill="white" stroke="#667eea" stroke-width="1.5" filter="url(#glow)"/>
+                            <!-- Screen display -->
+                            <rect x="5" y="-32" width="40" height="32" fill="#667eea" opacity="0.7"/>
+                            <!-- Screen glow -->
+                            <circle cx="25" cy="-16" r="15" fill="rgba(102, 126, 234, 0.3)" filter="url(#glow)"/>
+                        </g>
+                    </g>
+                    
+                    <!-- ANALYSIS WAVES (floating effect) -->
+                    <circle cx="250" cy="320" r="25" fill="none" stroke="rgba(102, 126, 234, 0.3)" stroke-width="1.5" class="pulse-glow" opacity="0.6"/>
+                    
+                    <!-- GIRL CHARACTER WITH THUMBS UP -->
+                    <g transform="translate(480, 80)" class="tech-float" style="animation-delay: 1.5s;">
+                        <!-- Head outer glow -->
+                        <circle cx="0" cy="0" r="42" fill="rgba(244, 164, 96, 0.2)" opacity="0.6"/>
+                        <!-- Head -->
+                        <circle cx="0" cy="0" r="35" fill="#f4a460" stroke="rgba(255,255,255,0.8)" stroke-width="2.5"/>
+                        <!-- Hair -->
+                        <path d="M -28 0 Q -28 -32 0 -35 Q 28 -32 28 0" fill="#8B4513" stroke="rgba(255,255,255,0.8)" stroke-width="2"/>
+                        <!-- Eyes sparkle -->
+                        <circle cx="-12" cy="-5" r="5" fill="#000"/>
+                        <circle cx="12" cy="-5" r="5" fill="#000"/>
+                        <circle cx="-10" cy="-7" r="2.5" fill="white" opacity="0.8"/>
+                        <circle cx="14" cy="-7" r="2.5" fill="white" opacity="0.8"/>
+                        <!-- Smile -->
+                        <path d="M -12 8 Q 0 14 12 8" stroke="rgba(0,0,0,0.7)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <!-- Body - Yellow dress -->
+                        <rect x="-22" y="35" width="44" height="55" rx="4" fill="#FFD700" stroke="rgba(255,255,255,0.8)" stroke-width="2.5"/>
+                        <!-- Yellow dress stripes -->
+                        <line x1="-12" y1="35" x2="-12" y2="90" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+                        <line x1="0" y1="35" x2="0" y2="90" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+                        <line x1="12" y1="35" x2="12" y2="90" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+                        <!-- Hands with thumbs up gesture -->
+                        <circle cx="-18" cy="50" r="10" fill="#f4a460" stroke="rgba(255,255,255,0.8)" stroke-width="2"/>
+                        <line x1="-18" y1="30" x2="-18" y2="35" stroke="#f4a460" stroke-width="5" stroke-linecap="round"/>
+                        <!-- Right hand giving thumbs up -->
+                        <circle cx="18" cy="50" r="10" fill="#f4a460" stroke="rgba(255,255,255,0.8)" stroke-width="2"/>
+                        <path d="M 18 25 L 18 15 L 22 18 Z" fill="#f4a460" stroke="rgba(255,255,255,0.8)" stroke-width="1.5"/>
+                        <!-- Legs -->
+                        <rect x="-10" y="95" width="8" height="28" fill="#333" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+                        <rect x="2" y="95" width="8" height="28" fill="#333" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+                        <!-- Success aura -->
+                        <circle cx="0" cy="0" r="50" fill="none" stroke="rgba(76, 175, 80, 0.3)" stroke-width="2" opacity="0.6" class="pulse-beat" style="animation-delay: 0.8s;"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+        
+        {% if score is defined and score is not none %}
+        <div class="results-card">
+            <!-- SCORE DISPLAY -->
+            <div class="score-display">
+                <div class="score-label">MATCH SCORE FOR</div>
+                <div style="font-size: 24px; margin-bottom: 20px;">{{ job_title }}</div>
+                <div class="score-number">
+                    <span class="score-percentage">{{ score }}%</span>
+                    <div class="score-emoji">
+                        {% if score >= 50 and matched_skills|default(0) >= 4 %}
+                            😊
+                        {% else %}
+                            😢
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="score-message">
+                    {% if score >= 50 and matched_skills|default(0) >= 4 %}
+                    ✅ <strong style="color: #4CAF50;">Good Match!</strong> You have strong alignment with this role.
+                    {% else %}
+                    📈 <strong style="color: #ff9800;">Need Improvement</strong> - Focus on missing skills to improve your match.
+                    {% endif %}
+                </div>
+                <p style="margin-top: 15px; font-size: 16px; opacity: 0.9;">Matched Skills: <strong>{{ matched_skills|default(0)|int }}</strong> / Found Skills: <strong>{{ skills|length }}</strong></p>
+            </div>
+
+            <!-- ATS FRIENDLINESS CHECK -->
+            <div class="ats-friendliness-section">
+                <h4>🔍 ATS Friendliness Check</h4>
+                <div class="ats-result">
+                    {% if ats_friendly %}
+                        <div class="ats-friendly">
+                            ✅ <strong>Your resume is ATS Friendly!</strong>
+                            <p>Your resume format and structure are optimized for Applicant Tracking Systems.</p>
+                        </div>
+                    {% else %}
+                        <div class="ats-not-friendly">
+                            ⚠️ <strong>Resume may not be fully ATS Friendly</strong>
+                            <p>Consider these improvements for better ATS compatibility:</p>
+                            <ul>
+                                {% for reason in ats_reasons %}
+                                    <li>{{ reason }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- SKILLS YOU HAVE -->
+            <div class="skills-section">
+                <div class="skills-title">✓ Skills You Have</div>
+                <div class="skills-container">
+                    {% if skills %}
+                        {% for skill in skills %}
+                        <span class="skill-badge skill-have">{{ skill }}</span>
+                        {% endfor %}
+                    {% else %}
+                        <p style="color: #999; margin: 0;">No specific skills found in your resume. Add more details!</p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- SKILLS TO ADD -->
+            <div class="skills-section">
+                <div class="skills-title">✗ Skills You Need to Add</div>
+                <div class="skills-container">
+                    {% if missing %}
+                        {% for miss in missing %}
+                        <span class="skill-badge skill-missing">{{ miss }}</span>
+                        {% endfor %}
+                        <p style="color: #d32f2f; margin-top: 15px; width: 100%; font-weight: 600;">⚠️ Focus on these skills to improve your match score!</p>
+                    {% else %}
+                        <p style="color: #4CAF50; margin: 0; font-weight: 600;">🎉 Great! You have all the required skills!</p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- SUGGESTIONS -->
+            <div class="suggestion-box">
+                <h4>💡 How to Improve Your Resume</h4>
+                <ul>
+                    {% for suggestion in suggestions %}
+                    <li>{{ suggestion }}</li>
+                    {% endfor %}
+                    {% if missing %}
+                    <li><strong>Learn and add these skills:</strong> {{ missing|join(', ') }}</li>
+                    {% endif %}
+                    <li>Use keywords from the job description in your resume</li>
+                    <li>Add measurable achievements and metrics to your experience</li>
+                    <li>Include relevant projects that demonstrate your expertise</li>
+                </ul>
+            </div>
+            
+            <!-- JOB DESCRIPTION -->
+            <h3 style="color: #333; margin-top: 30px; margin-bottom: 15px; font-weight: 600;">📋 Job Description You're Applying For</h3>
+            <div class="job-description">{{ job_requirement }}</div>
+            
+            <!-- ACTION PLAN -->
+            <div class="action-plan">
+                <h4>🎯 Action Plan to Improve</h4>
+                <ol>
+                    <li><strong>Add Missing Skills:</strong> Learn the required skills listed above</li>
+                    <li><strong>Update Your Resume:</strong> Include relevant project examples that show these skills</li>
+                    <li><strong>Use Keywords:</strong> Add job description keywords to your experience section</li>
+                    <li><strong>Quantify Achievements:</strong> Add metrics and measurable results</li>
+                    <li><strong>Re-Analyze:</strong> Upload your updated resume and re-analyze to check improvement</li>
+                </ol>
+                <p style="color: #1976D2; font-weight: bold; margin-top: 20px; font-size: 16px;">🏆 Goal: Get your match score above 80% before applying!</p>
+            </div>
+            
+            <!-- JOB RECOMMENDATIONS -->
+            <div class="job-recommendations">
+                <h4>🎯 {{ field|upper }} Job Opportunities Matching Your Profile</h4>
+                <p style="color: #666; margin-bottom: 15px; font-size: 14px;">Based on your skills and {{ field }} field, here are job positions that could be a great fit for you:</p>
+                
+                {% if recommended_jobs %}
+                    {% for job in recommended_jobs %}
+                    <div class="job-card">
+                        <div class="job-card-header">
+                            <h5 class="job-title">{{ job.title }}</h5>
+                            <span class="job-match-badge" style="{% if job.match_score >= 80 %}background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);{% elif job.match_score >= 60 %}background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);{% else %}background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);{% endif %}">{{ job.match_score }}% Match</span>
+                        </div>
+                        <div class="job-company">💼 {{ job.company }}</div>
+                        <div class="job-description-short">
+                            <strong>Type:</strong> {{ job.type }}
+                            {% if job.type == 'Internship' %}
+                                | <strong>Duration:</strong> {{ job.duration }}
+                                | <strong>Stipend:</strong> {{ job.stipend }}
+                            {% else %}
+                                | <strong>Salary:</strong> {{ job.salary }}
+                            {% endif %}
+                            <br>
+                            <strong>Required Skills:</strong> {{ job.skills|join(', ') }}
+                            <br>
+                            <strong>Your Matched Skills:</strong> {{ job.matched_skills_count }}/{{ job.total_skills }}
+                        </div>
+                        <div class="job-links">
+                            <a href="https://www.linkedin.com/jobs/search/?keywords={{ job.title|replace(' ', '%20') }}" target="_blank" class="job-link-btn">LinkedIn Jobs</a>
+                            <a href="https://www.indeed.com/jobs?q={{ job.title|replace(' ', '+') }}" target="_blank" class="job-link-btn">Indeed</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                        <p style="color: #666; margin: 0;">No specific job recommendations at this time. Focus on adding the missing skills above to unlock more opportunities!</p>
+                    </div>
+                {% endif %}
+                
+                <div style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.08) 100%); border-left: 4px solid #667eea; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                    <p style="color: #555; margin: 0; font-size: 13px;"><strong>💡 Tip:</strong> As you improve your skills and match score, more job opportunities will be unlocked. Focus on learning the missing skills listed above to increase your eligibility for better positions.</p>
+                </div>
+            </div>
+            
+            <!-- INTERNSHIP RECOMMENDATIONS FOR FRESHERS -->
+            <div class="internship-recommendations">
+                <h4>🎓 Internship Opportunities for Freshers & Students in {{ field|upper }}</h4>
+                <p style="color: #666; margin-bottom: 15px; font-size: 14px;">Build real-world experience with these internship programs. Perfect for students to kickstart their career in {{ field|upper }}:</p>
+                
+                <div class="internship-card">
+                    <span class="internship-type">{{ field|upper }} - Beginner</span>
+                    <h5 class="internship-title">{{ field|title }} Fundamentals Internship</h5>
+                    <div class="internship-details">Master core skills and tools in {{ field }}. Work on real projects and build foundational expertise. Great for students transitioning into this field.</div>
+                    <div class="internship-benefits">✨ Duration: 2-3 months | Stipend: ₹5,000-15,000/month | Remote: Available</div>
+                    <div class="internship-links">
+                        <a href="https://www.internshala.com/" target="_blank" class="internship-link-btn">Internshala</a>
+                        <a href="https://www.linkedin.com/jobs/search/?keywords=Internship" target="_blank" class="internship-link-btn">LinkedIn</a>
+                        <a href="https://www.letsintern.com/" target="_blank" class="internship-link-btn">LetsIntern</a>
+                    </div>
+                </div>
+                
+                <div class="internship-card">
+                    <span class="internship-type" style="background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);">{{ field|upper }} - Intermediate</span>
+                    <h5 class="internship-title">{{ field|title }} Development/Engineering Internship</h5>
+                    <div class="internship-details">Work on real-world projects in {{ field }} with mentorship. Build portfolio projects and gain hands-on experience with industry tools and practices.</div>
+                    <div class="internship-benefits">✨ Duration: 3-6 months | Stipend: ₹8,000-20,000/month | Remote: Yes</div>
+                    <div class="internship-links">
+                        <a href="https://www.internshala.com/" target="_blank" class="internship-link-btn">Internshala</a>
+                        <a href="https://www.linkedin.com/jobs/search/?keywords=Internship" target="_blank" class="internship-link-btn">LinkedIn Jobs</a>
+                        <a href="https://www.angel.co/" target="_blank" class="internship-link-btn">AngelList</a>
+                    </div>
+                </div>
+                
+                <div class="internship-card">
+                    <span class="internship-type" style="background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);">{{ field|upper }} - Advanced</span>
+                    <h5 class="internship-title">Advanced {{ field|title }} Project Internship</h5>
+                    <div class="internship-details">Work on challenging projects that make real impact. Lead technical initiatives and learn advanced concepts in {{ field }}. Convert to full-time offer potential.</div>
+                    <div class="internship-benefits">✨ Duration: 3-4 months | Stipend: ₹10,000-25,000/month | Remote: Hybrid</div>
+                    <div class="internship-links">
+                        <a href="https://www.linkedin.com/jobs/search/?keywords={{ field }}" target="_blank" class="internship-link-btn">LinkedIn</a>
+                        <a href="https://www.indeed.com/jobs?q=Internship+{{ field }}" target="_blank" class="internship-link-btn">Indeed</a>
+                        <a href="https://www.glassdoor.co.in/Internship_E1.htm" target="_blank" class="internship-link-btn">Glassdoor</a>
+                    </div>
+                </div>
+                
+                <div class="internship-card">
+                    <span class="internship-type" style="background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);">Skill Development</span>
+                    <h5 class="internship-title">{{ field|title }} Bootcamp / Certification Programs</h5>
+                    <div class="internship-details">Intensive programs to build industry-ready skills in {{ field }}. Includes projects, mentorship, and interview preparation with placement assistance.</div>
+                    <div class="internship-benefits">✨ Duration: 8-12 weeks | Investment & Job Guarantee | High Placement: 75%+</div>
+                    <div class="internship-links">
+                        <a href="https://www.coursera.org/" target="_blank" class="internship-link-btn">Coursera</a>
+                        <a href="https://www.udemy.com/" target="_blank" class="internship-link-btn">Udemy</a>
+                        <a href="https://www.edx.org/" target="_blank" class="internship-link-btn">edX</a>
+                    </div>
+                </div>
+                
+                <div class="internship-card">
+                    <span class="internship-type" style="background: linear-gradient(135deg, #E91E63 0%, #C2185B 100%);">Full-Time Opportunity</span>
+                    <h5 class="internship-title">Graduate Trainee / Associate Program</h5>
+                    <div class="internship-details">Formal graduate programs with structured training in {{ field }}. Build career-long connections and pathway to senior roles. Typical for companies like TCS, Infosys, etc.</div>
+                    <div class="internship-benefits">✨ Duration: 6-12 months | Competitive Salary & Benefits | 85%+ Conversion to FTE</div>
+                    <div class="internship-links">
+                        <a href="https://www.linkedin.com/jobs/search/?keywords=Graduate+Trainee" target="_blank" class="internship-link-btn">LinkedIn</a>
+                        <a href="https://www.indeed.com/" target="_blank" class="internship-link-btn">Indeed</a>
+                        <a href="https://www.monsterindia.com/" target="_blank" class="internship-link-btn">Monster India</a>
+                    </div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(33, 150, 243, 0.1) 0%, rgba(33, 150, 243, 0.08) 100%); border-left: 4px solid #2196F3; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                    <p style="color: #1565C0; margin: 0; font-size: 13px;"><strong>🚀 Tips for Getting Internships in {{ field|upper }}:</strong> 1) Create profiles on Internshala, LinkedIn, Indeed 2) Build a portfolio showcasing your projects 3) Learn the missing skills listed above 4) Apply consistently to relevant roles 5) Prepare for interviews based on your field (technical + behavioral) 6) Network with professionals on LinkedIn!</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
